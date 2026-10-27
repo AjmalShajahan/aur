@@ -5,7 +5,7 @@
 
 pkgname=bottles-git
 _srcname=Bottles
-pkgver=67.4.r0.g4a629bef
+pkgver=67.5.r0.gcf05edcc
 pkgrel=1
 epoch=2
 pkgdesc='Easily manage wine and proton prefixes'
@@ -64,8 +64,8 @@ source=(
 	"native-fixes.patch"
 )
 sha256sums=('SKIP'
-            '98e50e9dbdf2de22f5309efb38b2b831cfc6626c891d2d61e511f4dc721e6a4a'
-            '2380f6f50957e10b1c960610cc2fe41522db01d4eb84feb6870b20095acd02b4')
+            '8743c6345f310fc3968690c7c30fa3acc948e7430fdfe82a4422efd02706cb18'
+            '44fa593bad043696a1d8d3c5fe897c6e96ff563f18c404a81e59ea4a22110232')
 
 pkgver() {
 	cd "${srcdir}/${_srcname}"
