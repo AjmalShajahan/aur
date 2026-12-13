@@ -6,7 +6,7 @@
 
 pkgbase=rustdesk-nightly-bin
 pkgname=(rustdesk-nightly-bin)
-pkgver=1.5.3
+pkgver=1.5.5
 pkgrel=1
 pkgdesc="Yet another remote desktop software, written in Rust. Nightly binary build. Works out of the box, no configuration required."
 url="https://github.com/rustdesk/rustdesk"
@@ -33,8 +33,8 @@ optdepends=(
 options=('!strip' '!lto' '!debug')
 source_x86_64=("rustdesk-${pkgver}-${pkgrel}-${CARCH}.pkg.tar.zst::${url}/releases/download/nightly/rustdesk-${pkgver}-0-${CARCH}.pkg.tar.zst")
 source_aarch64=("rustdesk-${pkgver}-${pkgrel}-aarch64.rpm::${url}/releases/download/nightly/rustdesk-${pkgver}-0.aarch64.rpm")
-sha256sums_x86_64=('af483a5464ed2eb8d4352878dbfc4e0ff3724f4e798881408160345bb44ab49f')
-sha256sums_aarch64=('ea73d8057d973e951c564071413e1265e72daacc9f1a99555f33c356a10673f4')
+sha256sums_x86_64=('4636acf5a4e016523735467e8061821f723b08c60d416c683c6f59cadbd635d4')
+sha256sums_aarch64=('a0eb4db435f917c42e2ba83421045880aad00ba9587abd1b1a0d616289b55f3b')
 
 install=$pkgname.install
 
