@@ -1,14 +1,22 @@
-#!/bin/sh
+#!/bin/bash
+set -euo pipefail
 
 # Get new version info
-URL=$(curl -H 'X-Ubuntu-Series: 16' https://api.snapcraft.io/api/v1/snaps/details/termius-beta | jq '.download_url' -r | cut -d "_" -f2)
-VER=$(curl -H 'X-Ubuntu-Series: 16' https://api.snapcraft.io/api/v1/snaps/details/termius-beta | jq '.version' -r)
+DETAILS=$(curl -fsSL -H 'X-Ubuntu-Series: 16' https://api.snapcraft.io/api/v1/snaps/details/termius-beta)
+URL=$(printf '%s' "$DETAILS" | jq -r '.download_url' | cut -d "_" -f2)
+VER=$(printf '%s' "$DETAILS" | jq -r '.version')
+
+CURRENT_VER=$(grep '^pkgver=' PKGBUILD | cut -d= -f2)
+if [ "$VER" = "$CURRENT_VER" ]; then
+    printf "Already up to date (%s).\n" "$VER"
+    exit 0
+fi
 
 # Update PKGBUILD
 sed -i "s/_[0-9]\+.snap/_$URL/g" PKGBUILD
-sed -i "s/pkgver=.*$/pkgver=$VER/g" PKGBUILD 
+sed -i "s/^pkgver=.*/pkgver=$VER/" PKGBUILD
 
-# Calc new hash 
+# Calc new hash
 updpkgsums
 
 # Build & install pkg

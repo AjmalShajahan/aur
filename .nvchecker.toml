@@ -1,0 +1,4 @@
+[termius-beta]
+source = "regex"
+url = "https://snapcraft.io/termius-beta"
+regex = '"softwareVersion": "([^"]+)"'
